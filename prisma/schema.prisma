@@ -1,6 +1,6 @@
 datasource db {
-  provider = "sqlite"
-  url      = "file:./dev.db"
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
 }
 
 generator client {
@@ -8,17 +8,17 @@ generator client {
 }
 
 model User {
-  id            String                 @id @default(uuid())
-  name          String
-  email         String                 @unique
-  avatar        String?
-  role          String                 @default("Member")
-  createdAt     DateTime               @default(now())
-  documents     Document[]             @relation("UserDocuments")
+  id             String                 @id @default(uuid())
+  name           String
+  email          String                 @unique
+  avatar         String?
+  role           String                 @default("Member")
+  createdAt      DateTime               @default(now())
+  documents      Document[]             @relation("UserDocuments")
   collaborations DocumentCollaborator[]
-  comments      Comment[]
-  versions      DocumentVersion[]
-  attachments   Attachment[]
+  comments       Comment[]
+  versions       DocumentVersion[]
+  attachments    Attachment[]
 }
 
 model Document {
