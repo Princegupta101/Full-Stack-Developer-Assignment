@@ -12,7 +12,7 @@
 ### Google Drive Submission Folder
 
 **Google Drive:**
-`[PASTE GOOGLE DRIVE FOLDER LINK HERE]`
+`https://drive.google.com/drive/folders/1pr2PXdw895J_mWCuNiympqI2KBdxIACn?usp=sharing`
 
 ### Live Application
 
