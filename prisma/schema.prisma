@@ -1,0 +1,96 @@
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User {
+  id            String                 @id @default(uuid())
+  name          String
+  email         String                 @unique
+  avatar        String?
+  role          String                 @default("Member")
+  createdAt     DateTime               @default(now())
+  documents     Document[]             @relation("UserDocuments")
+  collaborations DocumentCollaborator[]
+  comments      Comment[]
+  versions      DocumentVersion[]
+  attachments   Attachment[]
+}
+
+model Document {
+  id            String                 @id @default(uuid())
+  title         String                 @default("Untitled Document")
+  contentHtml   String                 @default("<p>Start writing your document here...</p>")
+  contentJson   String                 @default("{}")
+  ownerId       String
+  owner         User                   @relation("UserDocuments", fields: [ownerId], references: [id], onDelete: Cascade)
+  isStarred     Boolean                @default(false)
+  isArchived    Boolean                @default(false)
+  isPublic      Boolean                @default(false)
+  publicRole    String                 @default("viewer") // "viewer" | "editor"
+  createdAt     DateTime               @default(now())
+  updatedAt     DateTime               @updatedAt
+  collaborators DocumentCollaborator[]
+  versions      DocumentVersion[]
+  comments      Comment[]
+  attachments   Attachment[]
+}
+
+model DocumentCollaborator {
+  id         String   @id @default(uuid())
+  documentId String
+  userId     String
+  role       String   @default("editor") // "editor" | "viewer"
+  addedAt    DateTime @default(now())
+
+  document   Document @relation(fields: [documentId], references: [id], onDelete: Cascade)
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([documentId, userId])
+}
+
+model DocumentVersion {
+  id            String   @id @default(uuid())
+  documentId    String
+  title         String
+  contentHtml   String
+  contentJson   String
+  versionNumber Int
+  summary       String?
+  createdById   String
+  createdAt     DateTime @default(now())
+
+  document      Document @relation(fields: [documentId], references: [id], onDelete: Cascade)
+  createdBy     User     @relation(fields: [createdById], references: [id], onDelete: Cascade)
+}
+
+model Comment {
+  id         String   @id @default(uuid())
+  documentId String
+  userId     String
+  content    String
+  isResolved Boolean  @default(false)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  document   Document @relation(fields: [documentId], references: [id], onDelete: Cascade)
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Attachment {
+  id           String   @id @default(uuid())
+  documentId   String
+  fileName     String
+  fileType     String
+  fileSize     Int
+  fileData     String   // Base64 or text representation for seamless portability
+  uploadedById String
+  createdAt    DateTime @default(now())
+
+  document     Document @relation(fields: [documentId], references: [id], onDelete: Cascade)
+  uploadedBy   User     @relation(fields: [uploadedById], references: [id], onDelete: Cascade)
+}
