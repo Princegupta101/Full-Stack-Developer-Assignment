@@ -1,93 +1,187 @@
-# Assessment Submission — Ajaia LLC
+# Ajaia LLC — AI-Native Full Stack Developer Assignment
 
-**Candidate:** Prince Gupta (`pgupta28349@gmail.com`)
-**Assignment:** Ajaia LLC — AI-Native Full Stack Developer Assignment
+**Candidate:** Prince Gupta
+**Email:** `pgupta28349@gmail.com`
 **Project:** Ajaia Docs — Collaborative Document Editor
 **Submission Date:** August 24, 2026
 
 ---
 
-## 1. Executive Summary
+## 1. Submission Links
 
-Ajaia Docs is a lightweight collaborative document editor inspired by Google Docs, built with **Next.js 14 (App Router)**, **TypeScript**, **Tailwind CSS**, **TipTap**, and **SQLite via Prisma ORM**.
+### Google Drive Submission Folder
 
-The implementation prioritizes the core assignment requirements: document creation and editing, persistence, file import, sharing and permissions, clear usability, automated testing, and a deployable reviewer-friendly experience.
+**Google Drive:**
+`[PASTE GOOGLE DRIVE FOLDER LINK HERE]`
+
+### Live Application
+
+https://ajaia-docs-lake-one.vercel.app/
+
+### GitHub Repository
+
+https://github.com/Princegupta101/Full-Stack-Developer-Assignment
+
+### Walkthrough Video
+
+https://www.loom.com/share/e922eb24088a43058707be5eda258fee
 
 ---
 
-## 2. Core Capabilities Implemented
+## 2. Project Overview
 
-### Document Creation and Rich-Text Editing
+Ajaia Docs is a lightweight collaborative document editor inspired by Google Docs.
 
-* Create, rename, edit, save, and reopen documents.
-* Rich-text formatting including:
+It was built using:
 
-  * Headings (H1, H2, H3)
-  * Bold, italic, underline, strikethrough
-  * Text color and highlight
-  * Bulleted and numbered lists
-  * Interactive task lists
-  * Blockquotes and code blocks
-  * Horizontal rules
-  * Tables with row and column controls
-* Contextual TipTap bubble toolbar for selected text.
-* Live word count, character count, and estimated reading time.
-* Debounced autosave with visible `Saving...` and `Saved` states.
+* Next.js 14 with App Router
+* TypeScript
+* Tailwind CSS
+* TipTap rich-text editor
+* Prisma ORM
+* SQLite
+* Vitest
 
-### File Upload and Import
+Within the assessment timebox, I prioritized reliable document creation and editing, persistence, file import, sharing, role-based access control, usability, testing, and clear reviewer workflows.
+
+---
+
+## 3. Core Features Implemented
+
+### Document Creation and Editing
+
+Users can:
+
+* Create documents
+* Rename documents
+* Edit document content
+* Save and reopen documents
+* Search documents
+* Star documents
+* Delete documents
+
+The TipTap editor supports:
+
+* H1, H2, and H3 headings
+* Bold
+* Italic
+* Underline
+* Strikethrough
+* Text color
+* Highlighting
+* Bulleted lists
+* Numbered lists
+* Task lists
+* Blockquotes
+* Code blocks
+* Horizontal rules
+* Tables
+* Image insertion
+
+The editor also provides:
+
+* Contextual selection toolbar
+* Word count
+* Character count
+* Estimated reading time
+* Debounced autosave
+* Visible saving state
+
+---
+
+## 4. File Import
 
 Supported file types:
 
-* `.docx` — converted to editable HTML using `mammoth`
-* `.md` — parsed using `marked`, including H1 title extraction
-* `.txt` — converted into editable paragraph content
+* `.docx`
+* `.md`
+* `.txt`
 
-Imported files become normal editable documents inside the application.
+Implementation:
 
-### Export
+* DOCX files are converted to editable HTML using `mammoth`.
+* Markdown is parsed using `marked`.
+* Plain-text files are converted into editable paragraph content.
+
+Imported content becomes a normal editable document inside Ajaia Docs.
+
+---
+
+## 5. Document Export
 
 Documents can be exported as:
 
 * Markdown (`.md`)
 * HTML (`.html`)
 * Plain text (`.txt`)
-* Print / Save as PDF through the browser print flow
-
-### Sharing and Role-Based Access Control
-
-Supported roles:
-
-* **Owner** — full document control, including sharing and deletion
-* **Editor** — can edit content, work with comments, and create version snapshots
-* **Viewer** — read-only access
-
-Additional sharing behavior:
-
-* Restricted or public link access
-* Public role configuration
-* Visible distinction between owned and shared documents
-* Seeded user switcher for quickly testing multiple access levels
+* PDF through the browser Print / Save as PDF flow
 
 ---
 
-## 3. Seeded Reviewer Accounts
+## 6. Sharing and Access Control
 
-Reviewers can switch users directly from the user menu in the top-right corner.
+Ajaia Docs implements a lightweight role-based sharing model.
 
-| Name                    | Email                   | Demo Role            |
-| ----------------------- | ----------------------- | -------------------- |
-| **Prince Gupta**        | `pgupta28349@gmail.com` | Owner of sample PRD  |
-| **Sarah Connor**        | `sarah@ajaia.internal`  | Editor on sample PRD |
-| **Alex Rivera**         | `alex@ajaia.internal`   | Viewer on sample PRD |
-| **Assessment Reviewer** | `reviewer@ajaia.com`    | Reviewer account     |
+### Owner
 
-Authentication is intentionally simulated with seeded users to keep the assignment focused on sharing and authorization behavior rather than OAuth implementation.
+Can:
+
+* Edit documents
+* Rename documents
+* Delete documents
+* Manage collaborators
+* Change sharing settings
+* Create and restore versions
+* Manage comments
+
+### Editor
+
+Can:
+
+* View documents
+* Edit document content
+* Work with comments
+* Create version snapshots
+
+### Viewer
+
+Can:
+
+* View shared documents
+* Access document content in read-only mode
+
+Editing controls are disabled for viewers.
+
+### Sharing
+
+The application supports:
+
+* Restricted access
+* Public link access
+* Owner / Editor / Viewer roles
+* Owned document views
+* Shared-with-me views
 
 ---
 
-## 4. Persistence
+## 7. Seeded Reviewer Accounts
 
-The application uses **Prisma ORM with SQLite**.
+Authentication is intentionally simulated through seeded accounts so reviewers can quickly test access-control behavior without requiring OAuth or account creation.
+
+| User                | Email                   | Example Access   |
+| ------------------- | ----------------------- | ---------------- |
+| Prince Gupta        | `pgupta28349@gmail.com` | Owner            |
+| Sarah Connor        | `sarah@ajaia.internal`  | Editor           |
+| Alex Rivera         | `alex@ajaia.internal`   | Viewer           |
+| Assessment Reviewer | `reviewer@ajaia.com`    | Reviewer account |
+
+Users can be switched directly from the application header.
+
+---
+
+## 8. Persistence
+
+The application uses Prisma ORM with SQLite.
 
 Persisted entities include:
 
@@ -98,76 +192,58 @@ Persisted entities include:
 * Comments
 * Attachments
 
-Document content and sharing data remain available after refresh.
+Document state and sharing information are stored through the persistence layer so documents can be reopened with their formatting and access configuration preserved.
 
 ---
 
-## 5. Stretch Features
+## 9. Additional / Stretch Features
 
-After completing the core assignment scope, I added several small enhancements:
+After completing the core assignment functionality, I implemented several scoped enhancements.
 
 ### Version History
 
 * Create named snapshots
 * View chronological revisions
-* Preview previous content
-* Restore an earlier version
+* Preview previous versions
+* Restore previous document content
 
 ### Comments
 
-* Add document comments
-* View author information
-* Mark comments as resolved
+* Add comments
+* Display comment authors
+* Resolve comments
 * Delete comments
+* Filter comment state
+
+### Templates
+
+Starter document templates include examples such as:
+
+* Product PRD
+* Meeting Notes
+* Technical RFC
+
+Templates can be used to quickly create editable documents.
 
 ### Theme Support
 
 * Light mode
 * Dark mode
-* Shared design tokens through Tailwind CSS
 
 ---
 
-## 6. Local Setup
-
-```bash
-# Install dependencies
-npm install
-
-# Apply Prisma schema
-npm run db:push
-
-# Seed reviewer accounts and sample documents
-npm run db:seed
-
-# Start development server
-npm run dev
-```
-
-Open:
-
-`http://localhost:3000`
-
-Run tests:
-
-```bash
-npm test
-```
-
----
-
-## 7. Automated Testing
+## 10. Automated Tests
 
 The project includes **13 passing Vitest tests**.
 
 ### `src/tests/permissions.test.ts`
 
-6 tests covering:
+6 tests covering permission behavior for:
 
-* Owner permissions
-* Editor permissions
-* Viewer permissions
-* Public access behavior
+* Owner
+* Editor
+* Viewer
+* Public access
 
 ### `src/tests/fileParser.test.ts`
 
@@ -176,7 +252,7 @@ The project includes **13 passing Vitest tests**.
 * DOCX parsing
 * Markdown parsing
 * Plain-text parsing
-* File conversion behavior
+* Conversion utilities
 
 ### `src/tests/documentLogic.test.ts`
 
@@ -185,60 +261,202 @@ The project includes **13 passing Vitest tests**.
 * Seed data integrity
 * Document template logic
 
+Run tests with:
+
+```bash
+npm test
+```
+
 ---
 
-## 8. What Works End-to-End
+## 11. Local Setup
 
-The following flows are implemented and working:
+### Requirements
+
+* Node.js
+* npm
+
+### Install Dependencies
+
+```bash
+npm install
+```
+
+### Initialize Database
+
+```bash
+npm run db:push
+```
+
+### Seed Demo Data
+
+```bash
+npm run db:seed
+```
+
+### Start Development Server
+
+```bash
+npm run dev
+```
+
+Open:
+
+```text
+http://localhost:3000
+```
+
+### Run Tests
+
+```bash
+npm test
+```
+
+---
+
+## 12. What Works End-to-End
+
+The following workflows have been implemented:
 
 * Document creation
 * Document renaming
 * Rich-text editing
-* Autosave and persistence
-* Reopening documents after refresh
-* `.docx`, `.md`, and `.txt` imports
+* Autosave
+* Reopening persisted documents
+* Document search
+* Document starring
+* DOCX import
+* Markdown import
+* Plain-text import
 * Owner / Editor / Viewer permissions
-* Owned and shared document views
-* Public link sharing
-* Version snapshots and restore
-* Comments and resolution
-* Markdown, HTML, text, and browser PDF export
+* Shared document access
+* Public sharing controls
+* Version snapshots
+* Version preview
+* Version restoration
+* Comments
+* Comment resolution
+* Markdown export
+* HTML export
+* Plain-text export
+* Browser PDF export
+* Light and dark themes
 
 ---
 
-## 9. Intentional Scope Cuts
+## 13. Intentional Scope Cuts
 
-Real-time simultaneous editing using WebSockets, CRDTs, or Yjs was intentionally not implemented.
+Real-time simultaneous multiplayer editing using WebSockets, CRDTs, or Yjs was intentionally not implemented within the assessment timebox.
 
-Within the assignment timebox, I prioritized reliable document persistence, file ingestion, sharing, permissions, and a coherent editing experience over adding partially reliable multiplayer synchronization.
+Reliable collaborative synchronization requires careful handling of:
 
-The current implementation uses debounced persistence and explicit version snapshots instead.
+* Concurrent edits
+* Conflict resolution
+* Presence state
+* Connection lifecycle
+* Recovery behavior
 
----
+Rather than implementing a partially reliable multiplayer system, I prioritized:
 
-## 10. What I Would Build Next With Another 2–4 Hours
+* Reliable document editing
+* Persistence
+* Sharing
+* Access control
+* File import
+* Version history
+* Testing
+* Reviewer usability
 
-1. **Real-time multiplayer presence**
-
-   * Yjs-based synchronization
-   * Presence indicators
-   * Multi-user cursors
-
-2. **AI-native editor actions**
-
-   * `/ai summarize`
-   * `/ai rewrite`
-   * `/ai action-items`
-
-3. **Document search**
-
-   * SQLite FTS5 full-text indexing across titles and document content
+The current implementation uses debounced persistence and explicit version snapshots.
 
 ---
 
-## 11. Submission Contents
+## 14. What I Would Build Next With Another 2–4 Hours
 
-This submission includes:
+### Real-Time Collaboration
+
+* Yjs document synchronization
+* WebSocket provider
+* Presence indicators
+* Multi-user cursors
+* Conflict-safe collaborative editing
+
+### AI-Native Editor Actions
+
+Potential commands:
+
+* `/ai summarize`
+* `/ai rewrite`
+* `/ai action-items`
+
+### Full-Text Search
+
+Add SQLite FTS5 indexing across:
+
+* Document titles
+* Rich-text document content
+
+---
+
+## 15. AI-Native Workflow
+
+I used AI as an engineering accelerator rather than treating generated code as automatically correct.
+
+### Tools Used
+
+**Gemini through Antigravity**
+
+Primarily used for:
+
+* Initial scaffolding
+* Architecture exploration
+* Prisma schema exploration
+* Debugging support
+* Repetitive implementation tasks
+* Test-case generation
+
+**Claude Opus 4.6**
+
+Primarily used for:
+
+* UI/UX iteration
+* Layout refinement
+* Interaction design
+* Component organization
+* Visual consistency
+
+### AI Output I Changed or Rejected
+
+Examples include:
+
+* Rejecting unnecessarily complex abstractions for a timeboxed project
+* Adjusting Prisma version assumptions
+* Correcting Tailwind/PostCSS compatibility assumptions
+* Removing redundant TypeScript assertions
+* Fixing a `document` variable shadowing issue during export logic
+* Simplifying UI suggestions that added complexity without improving the core workflow
+* Removing verbose or robotic generated comments
+
+### Verification
+
+AI-generated implementation was reviewed through:
+
+* TypeScript checking
+* Production builds
+* Automated Vitest tests
+* Manual end-to-end testing
+* Permission testing across seeded users
+* File-import testing
+* Document persistence testing
+* UI and interaction review
+
+Architecture decisions, prioritization, scope cuts, debugging decisions, and final implementation choices were made based on my own engineering judgment.
+
+---
+
+## 16. Repository Contents
+
+The submission includes:
 
 * Source code
 * `README.md`
@@ -247,35 +465,49 @@ This submission includes:
 * `SUBMISSION.md`
 * Automated tests
 * Seeded reviewer accounts
-* Live deployment
+* Deployment information
 * Walkthrough video
-* Screenshots / demo media where applicable
+* Supporting screenshots/demo assets where applicable
 
 ---
 
-## 12. Live Deployment
+## 17. Recommended Reviewer Flow
 
-**Application URL:** `[Paste deployment URL here]`
+For the quickest evaluation:
 
----
+1. Open the live application:
+   https://ajaia-docs-lake-one.vercel.app/
 
-## 13. Walkthrough Video
-
-**Video URL:** `[Paste Loom / YouTube / Google Drive link here]`
-
----
-
-## 14. Reviewer Notes
-
-No paid dependency or service is required to evaluate the application.
-
-For the fastest review flow:
-
-1. Open the live deployment.
 2. Start as **Prince Gupta**.
+
 3. Open the sample PRD.
-4. Edit and confirm autosave.
-5. Open Share and inspect collaborators.
-6. Switch to **Alex Rivera** to verify read-only access.
-7. Switch back to **Prince Gupta** or **Sarah Connor** to verify edit access.
-8. Open version history to preview and restore a snapshot.
+
+4. Edit and format document content.
+
+5. Confirm the autosave state.
+
+6. Open **Share** and inspect collaborators.
+
+7. Switch to **Alex Rivera**.
+
+8. Open the shared PRD and verify read-only behavior.
+
+9. Switch to **Sarah Connor** or **Prince Gupta** to verify editing access.
+
+10. Open version history.
+
+11. Preview and restore a snapshot.
+
+12. Import a `.docx`, `.md`, or `.txt` file.
+
+13. Review comments and export options.
+
+---
+
+## 18. Walkthrough Video
+
+https://www.loom.com/share/e922eb24088a43058707be5eda258fee
+
+---
+
+Thank you for reviewing my submission.
